@@ -1,0 +1,684 @@
+/* ============================================
+   ملف الأنماط الرئيسي لموقع دار هشام
+   يحتوي على جميع التنسيقات المشتركة بين الصفحات
+   ============================================ */
+
+/* استيراد خط Cairo من Google Fonts لدعم اللغة العربية بشكل أنيق */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+/* ============================================
+   إعدادات عامة - إعادة ضبط الأنماط الافتراضية
+   ============================================ */
+
+/* إزالة الهوامش والحشو الافتراضية من جميع العناصر */
+* {
+    /* إزالة الهامش الخارجي الافتراضي */
+    margin: 0;
+    /* إزالة الحشو الداخلي الافتراضي */
+    padding: 0;
+    /* جعل عرض وارتفاع العنصر يشمل الحدود والحشو */
+    box-sizing: border-box;
+}
+
+/* تنسيق عنصر html الأساسي */
+html {
+    /* تمرير سلس عند الانتقال بين الأقسام */
+    scroll-behavior: smooth;
+    /* ارتفاع الصفحة يملأ الشاشة بالكامل */
+    height: 100%;
+}
+
+/* تنسيق جسم الصفحة الرئيسي */
+body {
+    /* استخدام خط Cairo كخط أساسي مع خطوط احتياطية */
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    /* لون النص الافتراضي أبيض */
+    color: #ffffff;
+    /* ارتفاع الجسم يملأ الشاشة */
+    min-height: 100vh;
+    /* إخفاء أي محتوى يتجاوز حدود الشاشة أفقياً */
+    overflow-x: hidden;
+    /* اتجاه النص من اليمين لليسار للغة العربية */
+    direction: rtl;
+    /* محاذاة النص في المنتصف */
+    text-align: center;
+    /* موضع نسبي لاحتواء العناصر المطلقة داخله */
+    position: relative;
+    /* لون خلفية أساسي ماروني داكن */
+    background-color: #4a0012;
+}
+
+/* ============================================
+   الخلفية المتحركة - تأثير فاخر وديناميكي
+   ============================================ */
+
+/* حاوية الخلفية المتحركة التي تغطي كامل الشاشة */
+.animated-background {
+    /* تثبيت الخلفية في مكانها أثناء التمرير */
+    position: fixed;
+    /* تثبيت الخلفية من أعلى الشاشة */
+    top: 0;
+    /* تثبيت الخلفية من يسار الشاشة */
+    left: 0;
+    /* عرض الخلفية يغطي كامل الشاشة */
+    width: 100%;
+    /* ارتفاع الخلفية يغطي كامل الشاشة */
+    height: 100%;
+    /* وضع الخلفية خلف المحتوى */
+    z-index: -2;
+    /* تدرج لوني ماروني متعدد الطبقات */
+    background: linear-gradient(
+        /* زاوية التدرج 135 درجة */
+        135deg,
+        /* اللون الأول: ماروني داكن جداً */
+        #2d0009 0%,
+        /* اللون الثاني: ماروني متوسط */
+        #800020 25%,
+        /* اللون الثالث: ماروني فاتح قليلاً */
+        #a0002a 50%,
+        /* اللون الرابع: ماروني داكن */
+        #600018 75%,
+        /* اللون الخامس: ماروني عميق */
+        #3d000f 100%
+    );
+    /* حجم التدرج أكبر من الشاشة لإنشاء حركة */
+    background-size: 400% 400%;
+    /* تطبيق حركة التدرج المتحركة */
+    animation: gradientShift 15s ease infinite;
+}
+
+/* طبقة إضافية فوق الخلفية لإضافة عمق بصري */
+.animated-background::before {
+    /* إنشاء عنصر وهمي قبل المحتوى */
+    content: '';
+    /* موضع مطلق داخل الحاوية */
+    position: absolute;
+    /* تغطية كاملة للحاوية الأم */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* تدرج شعاعي شفاف لإضافة توهج */
+    background: radial-gradient(
+        /* دائرة في المنتصف */
+        circle at 50% 50%,
+        /* توهج أبيض شفاف في المركز */
+        rgba(255, 255, 255, 0.08) 0%,
+        /* شفافية كاملة في الأطراف */
+        transparent 70%
+    );
+    /* حركة نبض للتوهج */
+    animation: pulseGlow 8s ease-in-out infinite;
+}
+
+/* طبقة ثانية لإضافة نقاط زخرفية متحركة */
+.animated-background::after {
+    /* إنشاء عنصر وهمي بعد المحتوى */
+    content: '';
+    /* موضع مطلق */
+    position: absolute;
+    /* تغطية كاملة */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* نمط نقاط متكررة شفافة */
+    background-image:
+        /* نقطة بيضاء شفافة في موقع 1 */
+        radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        /* نقطة بيضاء شفافة في موقع 2 */
+        radial-gradient(circle, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    /* حجم النمط المتكرر */
+    background-size: 50px 50px, 80px 80px;
+    /* موضع بداية النمط */
+    background-position: 0 0, 40px 40px;
+    /* حركة تحريك النقاط */
+    animation: floatParticles 20s linear infinite;
+}
+
+/* ============================================
+   حركات الأنيميشن (Animations)
+   ============================================ */
+
+/* حركة تحريك التدرج اللوني في الخلفية */
+@keyframes gradientShift {
+    /* نقطة البداية: موضع التدرج في الزاوية */
+    0% {
+        background-position: 0% 50%;
+    }
+    /* منتصف الحركة: تحريك التدرج للجهة المعاكسة */
+    50% {
+        background-position: 100% 50%;
+    }
+    /* نهاية الحركة: العودة للموضع الأصلي */
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* حركة نبض التوهج في وسط الخلفية */
+@keyframes pulseGlow {
+    /* البداية: شفافية وتحجيم طبيعي */
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    /* منتصف النبض: زيادة الشفافية والحجم */
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* حركة تحريك جزيئات النقاط في الخلفية */
+@keyframes floatParticles {
+    /* البداية: موضع النقاط الأصلي */
+    0% {
+        transform: translateY(0) translateX(0);
+    }
+    /* نهاية الدورة: تحريك النقاط للأسفل */
+    100% {
+        transform: translateY(-100px) translateX(50px);
+    }
+}
+
+/* حركة الظهور التدريجي من الأسفل للأعلى */
+@keyframes fadeInUp {
+    /* البداية: مخفي ومنزاح للأسفل */
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    /* النهاية: ظاهر في موضعه الطبيعي */
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* حركة الظهور التدريجي البسيط */
+@keyframes fadeIn {
+    /* البداية: شفاف تماماً */
+    0% {
+        opacity: 0;
+    }
+    /* النهاية: ظاهر بالكامل */
+    100% {
+        opacity: 1;
+    }
+}
+
+/* حركة تكبير تدريجي مع الظهور */
+@keyframes scaleIn {
+    /* البداية: مخفي ومصغر */
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    /* النهاية: ظاهر بالحجم الطبيعي */
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   تنسيقات الصفحة الرئيسية (index.html)
+   ============================================ */
+
+/* حاوية المحتوى الرئيسي للصفحة الأولى */
+.hero-section {
+    /* استخدام Flexbox لترتيب العناصر */
+    display: flex;
+    /* ترتيب العناصر عمودياً */
+    flex-direction: column;
+    /* محاذاة العناصر في المنتصف أفقياً */
+    align-items: center;
+    /* محاذاة العناصر في المنتصف عمودياً */
+    justify-content: center;
+    /* ارتفاع القسم يملأ الشاشة بالكامل */
+    min-height: 100vh;
+    /* حشو داخلي من الجوانب */
+    padding: 2rem;
+    /* موضع نسبي */
+    position: relative;
+}
+
+/* العنوان الرئيسي "دار هشام" */
+.hero-title {
+    /* حجم خط كبير جداً */
+    font-size: clamp(3rem, 10vw, 6rem);
+    /* سُمك الخط عريض جداً */
+    font-weight: 900;
+    /* لون النص أبيض */
+    color: #ffffff;
+    /* مسافة سفلية تحت العنوان */
+    margin-bottom: 1.5rem;
+    /* ظل نصي لإبراز العنوان */
+    text-shadow:
+        /* ظل قريب داكن */
+        0 2px 10px rgba(0, 0, 0, 0.3),
+        /* ظل بعيد للتوهج */
+        0 0 40px rgba(255, 255, 255, 0.1);
+    /* تباعد بين الحروف */
+    letter-spacing: 2px;
+    /* تطبيق حركة الظهور من الأسفل */
+    animation: fadeInUp 1s ease forwards;
+    /* تأخير بسيط قبل بدء الحركة */
+    animation-delay: 0.2s;
+    /* مخفي في البداية حتى تبدأ الحركة */
+    opacity: 0;
+}
+
+/* خط زخرفي تحت العنوان الرئيسي */
+.hero-title::after {
+    /* إنشاء خط زخرفي */
+    content: '';
+    /* عرض الخط */
+    display: block;
+    /* عرض الخط 80 بكسل */
+    width: 80px;
+    /* ارتفاع الخط 3 بكسل */
+    height: 3px;
+    /* لون الخط ذهبي فاتح */
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    /* توسيط الخط تحت العنوان */
+    margin: 1rem auto 0;
+    /* حركة توسع الخط */
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 0.8s;
+    opacity: 0;
+}
+
+/* النص الترحيبي تحت العنوان */
+.hero-subtitle {
+    /* حجم خط متوسط */
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    /* سُمك الخط عادي */
+    font-weight: 300;
+    /* لون النص أبيض شفاف قليلاً */
+    color: rgba(255, 255, 255, 0.9);
+    /* أقصى عرض للنص لسهولة القراءة */
+    max-width: 600px;
+    /* ارتفاع السطر مريح للقراءة */
+    line-height: 1.8;
+    /* مسافة سفلية */
+    margin-bottom: 2.5rem;
+    /* حركة ظهور تدريجي */
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+}
+
+/* زر "استعرض الكتب" */
+.hero-button {
+    /* إزالة التنسيق الافتراضي للزر */
+    display: inline-block;
+    /* حشو داخلي مريح */
+    padding: 1rem 2.5rem;
+    /* لون خلفية أبيض */
+    background-color: #ffffff;
+    /* لون النص ماروني */
+    color: #800020;
+    /* إزالة خط تحت النص */
+    text-decoration: none;
+    /* حجم خط مناسب */
+    font-size: 1.1rem;
+    /* سُمك الخط متوسط */
+    font-weight: 600;
+    /* زوايا مستديرة */
+    border-radius: 50px;
+    /* حدود شفافة */
+    border: 2px solid transparent;
+    /* مؤشر يد عند المرور */
+    cursor: pointer;
+    /* انتقال سلس لجميع الخصائص */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* ظل للزر */
+    box-shadow:
+        /* ظل قريب */
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        /* ظل بعيد للعمق */
+        0 8px 30px rgba(128, 0, 32, 0.3);
+    /* موضع نسبي للعناصر الداخلية */
+    position: relative;
+    /* إخفاء أي فيض */
+    overflow: hidden;
+    /* حركة ظهور */
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.8s;
+    opacity: 0;
+}
+
+/* تأثير طبقة لامعة على الزر */
+.hero-button::before {
+    /* إنشاء طبقة لامعة */
+    content: '';
+    /* موضع مطلق داخل الزر */
+    position: absolute;
+    /* تغطية كاملة للزر */
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    /* تدرج أبيض شفاف للمعان */
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    /* انتقال سلس للمعان */
+    transition: left 0.5s ease;
+}
+
+/* تأثير Hover على الزر - عند مرور الماوس */
+.hero-button:hover {
+    /* تغيير لون الخلفية إلى ماروني */
+    background-color: #800020;
+    /* تغيير لون النص إلى أبيض */
+    color: #ffffff;
+    /* رفع الزر قليلاً للأعلى */
+    transform: translateY(-3px);
+    /* زيادة الظل عند الرفع */
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        0 15px 40px rgba(128, 0, 32, 0.4);
+    /* إضافة حدود بيضاء */
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* تحريك المعان عند Hover */
+.hero-button:hover::before {
+    /* تحريك المعان من اليسار لليمين */
+    left: 100%;
+}
+
+/* تأثير الضغط على الزر */
+.hero-button:active {
+    /* إرجاع الزر لوضعه الطبيعي */
+    transform: translateY(-1px);
+    /* تقليل الظل */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   تنسيقات صفحة الكتب (books.html)
+   ============================================ */
+
+/* رأس صفحة الكتب */
+.books-header {
+    /* حشو داخلي من الأعلى والجوانب */
+    padding: 3rem 2rem 2rem;
+    /* حركة ظهور تدريجي */
+    animation: fadeIn 1s ease forwards;
+}
+
+/* عنوان صفحة الكتب */
+.books-header-title {
+    /* حجم خط كبير */
+    font-size: clamp(2rem, 5vw, 3rem);
+    /* سُمك خط عريض */
+    font-weight: 700;
+    /* لون أبيض */
+    color: #ffffff;
+    /* مسافة سفلية */
+    margin-bottom: 0.5rem;
+    /* ظل نصي */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* وصف صفحة الكتب */
+.books-header-desc {
+    /* حجم خط متوسط */
+    font-size: 1.1rem;
+    /* لون أبيض شفاف */
+    color: rgba(255, 255, 255, 0.8);
+    /* وزن خط خفيف */
+    font-weight: 300;
+}
+
+/* زر العودة للصفحة الرئيسية */
+.back-button {
+    /* عرض الزر كعنصر inline-block */
+    display: inline-flex;
+    /* محاذاة المحتوى في المنتصف */
+    align-items: center;
+    /* مسافة بين السهم والنص */
+    gap: 0.5rem;
+    /* حشو داخلي مريح */
+    padding: 1rem 2.5rem;
+    /* خلفية بيضاء */
+    background-color: #ffffff;
+    /* لون النص ماروني */
+    color: #800020;
+    /* إزالة خط تحت الرابط */
+    text-decoration: none;
+    /* حجم خط مناسب */
+    font-size: 1.1rem;
+    /* سُمك خط متوسط */
+    font-weight: 600;
+    /* زوايا مستديرة */
+    border-radius: 50px;
+    /* حدود شفافة */
+    border: 2px solid transparent;
+    /* مؤشر يد عند المرور */
+    cursor: pointer;
+    /* انتقال سلس لجميع الخصائص */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* ظل للزر */
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        0 8px 30px rgba(128, 0, 32, 0.3);
+    /* موضع نسبي */
+    position: relative;
+    /* إخفاء أي فيض */
+    overflow: hidden;
+    /* حركة ظهور تدريجي */
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.2s;
+    /* مخفي في البداية حتى تبدأ الحركة */
+    opacity: 0;
+    /* مسافة سفلية */
+    margin-bottom: 2rem;
+}
+
+/* تأثير Hover على زر العودة */
+.back-button:hover {
+    /* تغيير الخلفية إلى ماروني */
+    background-color: #800020;
+    /* تغيير لون النص إلى أبيض */
+    color: #ffffff;
+    /* رفع الزر قليلاً */
+    transform: translateY(-3px);
+    /* زيادة الظل */
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        0 15px 40px rgba(128, 0, 32, 0.4);
+    /* حدود بيضاء شفافة */
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* تأثير الضغط على زر العودة */
+.back-button:active {
+    /* إرجاع الزر لوضعه الطبيعي */
+    transform: translateY(-1px);
+    /* تقليل الظل */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* حاوية زر العودة في أسفل الصفحة */
+.back-section {
+    /* حشو داخلي */
+    padding: 2rem;
+    /* حركة ظهور تدريجي */
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+}
+
+/* إزالة الهامش السفلي من زر العودة في أسفل الصفحة */
+.back-section .back-button {
+    margin-bottom: 0;
+}
+
+/* حاوية شبكة بطاقات الكتب */
+.books-grid {
+    /* استخدام CSS Grid لترتيب البطاقات */
+    display: grid;
+    /* 4 أعمدة على الشاشات الكبيرة */
+    grid-template-columns: repeat(4, 1fr);
+    /* مسافة بين البطاقات */
+    gap: 2rem;
+    /* أقصى عرض للحاوية */
+    max-width: 1400px;
+    /* توسيط الحاوية */
+    margin: 0 auto;
+    /* حشو داخلي */
+    padding: 2rem;
+}
+
+/* بطاقة الكتاب الواحدة */
+.book-card {
+    /* خلفية شفافة بدون شريط أبيض */
+    background-color: transparent;
+    /* زوايا مستديرة */
+    border-radius: 16px;
+    /* إخفاء أي فيض للصورة */
+    overflow: hidden;
+    /* ظل احترافي للبطاقة */
+    box-shadow:
+        /* ظل قريب ناعم */
+        0 4px 6px rgba(0, 0, 0, 0.07),
+        /* ظل متوسط */
+        0 10px 20px rgba(0, 0, 0, 0.1),
+        /* ظل بعيد للعمق */
+        0 20px 40px rgba(128, 0, 32, 0.15);
+    /* انتقال سلس لجميع التغييرات */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* حركة ظهور مع تكبير */
+    animation: scaleIn 0.6s ease forwards;
+    /* مخفي في البداية */
+    opacity: 0;
+    /* موضع نسبي */
+    position: relative;
+}
+
+/* تأخير ظهور البطاقة الأولى */
+.book-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+/* تأخير ظهور البطاقة الثانية */
+.book-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+/* تأخير ظهور البطاقة الثالثة */
+.book-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* تأخير ظهور البطاقة الرابعة */
+.book-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+/* تأثير Hover على بطاقة الكتاب */
+.book-card:hover {
+    /* رفع البطاقة للأعلى */
+    transform: translateY(-10px) scale(1.02);
+    /* زيادة الظل عند الرفع */
+    box-shadow:
+        0 8px 12px rgba(0, 0, 0, 0.1),
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        0 30px 60px rgba(128, 0, 32, 0.25);
+}
+
+/* حاوية صورة الكتاب */
+.book-image-wrapper {
+    /* ارتفاع يتبع حجم الصورة الطبيعي */
+    height: auto;
+    /* إخفاء أي جزء يتجاوز الحاوية عند التكبير */
+    overflow: hidden;
+    /* موضع نسبي */
+    position: relative;
+    /* زوايا مستديرة للصورة */
+    border-radius: 16px;
+}
+
+/* صورة الكتاب */
+.book-image {
+    /* عرض الصورة يتكيف مع عرض البطاقة */
+    width: 100%;
+    /* ارتفاع تلقائي للحفاظ على النسبة الطبيعية 3:4 */
+    height: auto;
+    /* عرض كعنصر block لإزالة الفراغات */
+    display: block;
+    /* انتقال سلس للتكبير */
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* تأثير تكبير الصورة عند Hover على البطاقة */
+.book-card:hover .book-image {
+    /* تكبير الصورة 10% */
+    transform: scale(1.1);
+}
+
+/* تذييل الصفحة */
+.footer {
+    /* حشو داخلي */
+    padding: 2rem;
+    /* مسافة علوية */
+    margin-top: 3rem;
+    /* لون نص شفاف */
+    color: rgba(255, 255, 255, 0.6);
+    /* حجم خط صغير */
+    font-size: 0.9rem;
+    /* حركة ظهور */
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+}
+
+/* ============================================
+   التصميم المتجاوب (Responsive Design)
+   ============================================ */
+
+/* شاشات التابلت - أقل من 1024 بكسل */
+@media screen and (max-width: 1024px) {
+    /* تغيير الشبكة إلى عمودين */
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* تقليل المسافة بين البطاقات */
+        gap: 1.5rem;
+    }
+}
+
+/* شاشات الهاتف - أقل من 768 بكسل */
+@media screen and (max-width: 768px) {
+    /* عمود واحد للبطاقات */
+    .books-grid {
+        grid-template-columns: 1fr;
+        /* أقصى عرض للبطاقة */
+        max-width: 400px;
+        /* حشو أقل */
+        padding: 1rem;
+    }
+
+    /* تقليل حشو قسم البطل */
+    .hero-section {
+        padding: 1.5rem;
+    }
+
+    /* تقليل حشو رأس الكتب */
+    .books-header {
+        padding: 2rem 1rem 1rem;
+    }
+
+    /* زر أصغر على الهاتف */
+    .hero-button {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+    }
+}
